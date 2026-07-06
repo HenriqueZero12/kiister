@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const Stat = ({ n, l, green }) => (
   <div className="stat">
     <div className={green ? "n green" : "n"}>{n}</div>
@@ -69,7 +71,7 @@ export default function Home() {
       <nav>
         <div className="container nav-inner">
           <div className="logo">
-            <span className="logo-mark">V4</span> COMPANY
+            <Image src="/logo-completa.webp" alt="V4 Company" width={140} height={40} priority />
           </div>
           <div className="nav-links">
             <a href="#friccao">Fricção</a>
@@ -108,7 +110,7 @@ export default function Home() {
             <Stat green n="R$ 195 mil" l="Faturamento 2025 · recorde histórico" />
             <Stat green n="10,08x" l="ROAS · Catálogo Dinâmico (benchmark: 3–5x)" />
             <Stat n="76,4%" l="Taxa de rejeição 2025 (saudável: 40–55%)" />
-            <Stat n="0" l="Compras rastreadas desde set/2023" />
+            <Stat green n="202" l="Compras rastreadas pelo Meta Ads · jun/2023–jul/2026" />
           </div>
         </div>
       </header>
@@ -118,29 +120,33 @@ export default function Home() {
           <SectionHead kicker="Sumário Executivo" title="A tese central">
             Vistas isoladamente, as duas análises sugerem um problema comportamental — carrinho como
             wishlist, frete, oferta fraca. <strong>Vistas juntas, apontam para outra coisa:</strong> uma
-            ruptura técnica no funil em setembro/2023, que quebrou simultaneamente o checkout rastreado e
-            o sinal de otimização do Meta — somada a uma camada de fricção de UX mobile que cresce junto
-            com o tráfego pago.
+            ruptura técnica no funil em setembro/2023, que quebrou o checkout rastreado no e-commerce e
+            enfraqueceu — sem zerar — o sinal de otimização do Meta, que segue capturando parte das
+            compras mesmo sem CAPI — somada a uma camada de fricção de UX mobile que cresce junto com o
+            tráfego pago.
           </SectionHead>
 
           <Alert t="⚠ O dado que muda tudo">
             A conversão carrinho→compra <strong>REAL</strong> é de <strong>11,7% (2024) e 14,6% (2025)</strong>{" "}
             — mais que o dobro dos 6,2% que o Meta reporta. O Meta não está errando o público;{" "}
-            <strong>ele está voando cego</strong>, e a loja está subestimando o próprio funil.
+            <strong>ele enxerga só uma fração das vendas reais</strong>, e a loja está subestimando o
+            próprio funil.
           </Alert>
 
           <div className="grid-3 mt">
             <Card title="735 pedidos reais">
-              R$ 299 mil faturados em 2024+2025 enquanto o pixel registrava <strong>zero compras</strong>.
-              Todo número de conversão medido após set/2023 está contaminado.
+              R$ 299 mil faturados em 2024+2025, mas o Meta rastreou apenas{" "}
+              <strong>202 compras (R$ 112 mil) em todo o período</strong> jun/2023–jul/2026 — pouco mais
+              de um quarto do volume real. O pixel não está morto: está subcapturando, sem CAPI.
             </Card>
-            <Card title="O algoritmo aprende errado">
-              Sem o evento Purchase, o Meta otimiza para carrinhos baratos (R$ 8,35) — não para
-              compradores. Campanhas &quot;ruins&quot; são vítimas do sinal quebrado.
+            <Card title="O algoritmo aprende com sinal incompleto">
+              Com o Purchase incompleto (sem CAPI), o Meta otimiza demais para carrinhos baratos (R$ 8,35)
+              — não só para compradores. Campanhas &quot;ruins&quot; são parcialmente vítimas do sinal
+              fraco.
             </Card>
             <Card title="Caixa real ≫ atribuído">
-              O &quot;piso conservador&quot; do Meta cobre apenas <strong>~26% do caixa real</strong> do
-              período. O impacto verdadeiro das campanhas é muito maior do que o gerenciador mostra.
+              O que o Meta rastreia cobre apenas <strong>~32% do caixa real</strong> do período (R$ 112
+              mil de R$ 352 mil). O impacto verdadeiro das campanhas é maior do que o gerenciador mostra.
             </Card>
           </div>
         </div>
@@ -226,14 +232,15 @@ export default function Home() {
 
           <div className="card" style={{ padding: 36 }}>
             <BarRow label="Receita REAL da loja no período" width="100%" val="~R$ 352 mil" green valClass="green-t" />
-            <BarRow label="Receita atribuída ao Meta (implícita)" width="26%" val="~R$ 93 mil" valClass="red-t" />
+            <BarRow label="Receita rastreada pelo Meta (Purchase no pixel)" width="32%" val="R$ 112 mil" valClass="red-t" />
             <BarRow label="Google Search (Shopify)" width="16%" val="R$ 57,3 mil" dim />
             <BarRow label="Instagram Social (Shopify)" width="7%" val="R$ 24,2 mil" dim />
             <BarRow label="E-mail carrinho abandonado" width="1.5%" val="R$ 3,6 mil" dim />
             <p className="note">
-              Receita atribuída implícita: 6,2% × 3.292 carrinhos ≈ 204 compras × ticket médio R$ 454. O
-              Meta enxerga, na melhor hipótese,{" "}
-              <strong style={{ color: "#fff" }}>um quarto do caixa que ajuda a gerar</strong>.
+              Receita rastreada pelo pixel do Meta: 202 compras confirmadas, R$ 112.022 em valor de
+              conversão (export de campanhas jun/2023–jul/2026, investimento R$ 30,8 mil, ROAS próprio ≈
+              3,6x). Ainda assim, o Meta enxerga, na melhor hipótese,{" "}
+              <strong style={{ color: "#fff" }}>menos de um terço do caixa que ajuda a gerar</strong>.
             </p>
           </div>
 
@@ -250,18 +257,18 @@ export default function Home() {
               Google ou entra pelo perfil. Sem CAPI, o Meta perde essa cadeia inteira.
             </Card>
             <Card title="03 · O próprio 6,2% é subestimado">
-              Com o Purchase quebrado desde set/2023, a atribuição depende de modelagem parcial. A
-              conversão real carrinho→compra foi 11,7% (2024) e 14,6% (2025).{" "}
-              <strong>O ROAS verdadeiro é provavelmente 1,5–2× o reportado.</strong>
+              Sem CAPI, o Purchase via pixel de navegador perde eventos (ad blockers, Safari ITP, app
+              nativo). A conversão real carrinho→compra foi 11,7% (2024) e 14,6% (2025) contra 6,2% do
+              Meta. <strong>O ROAS verdadeiro é provavelmente 1,5–2× o reportado.</strong>
             </Card>
           </div>
 
           <div className="mt">
             <Alert t="Recomendação metodológica">
-              Até o pixel voltar, a única métrica confiável é o{" "}
+              Até o Purchase rodar 100% via CAPI, a métrica mais confiável é o{" "}
               <strong>ROAS blended = receita total Shopify ÷ investimento total Meta</strong>, medido
-              mensalmente. O gasto implícito só das campanhas de carrinho é ~R$ 27,5 mil (3.292 × R$ 8,35);
-              gasto total e receita por campanha não constavam da base — estimativas sinalizadas.
+              mensalmente — hoje o próprio Meta já reporta 202 compras / R$ 112 mil atribuídos sobre R$
+              30,8 mil investidos (ROAS ≈ 3,6x), mas isso ainda é uma fração do caixa real da loja.
             </Alert>
           </div>
         </div>
@@ -298,9 +305,9 @@ export default function Home() {
               agravada por placements de baixa qualidade (Audience Network) que inflam clique acidental.
             </Card>
             <Card red title="ROAS < 1: dado ruim, não público ruim">
-              Sem Purchase, o algoritmo otimiza para AddToCart/LPV — aprende a comprar carrinhos baratos,
-              não compras. E o ROAS medido está subatribuído. Pausar sim, mas o motivo é{" "}
-              <strong>sinal quebrado + página lenta</strong>, não segmentação.
+              Com Purchase incompleto (sem CAPI), o algoritmo otimiza demais para AddToCart/LPV — aprende
+              a comprar carrinhos baratos, não compradores. E o ROAS medido está subatribuído. Pausar sim,
+              mas o motivo é <strong>sinal fraco + página lenta</strong>, não segmentação.
             </Card>
             <Card red title="A oferta tem problema real, porém localizado">
               Add-to-cart de 2,69% e catálogo hiperconcentrado — top 15 SKUs = 24% do faturamento; o
@@ -312,7 +319,8 @@ export default function Home() {
           <div className="mt">
             <Alert t="Síntese">
               <strong>~60% do problema é o site</strong> (velocidade + página de produto),{" "}
-              <strong>~40% é o sinal de otimização quebrado</strong>. Público e segmentação não são a
+              <strong>~40% é o sinal de otimização incompleto (Purchase sem CAPI)</strong>. Público e
+              segmentação não são a
               causa.
             </Alert>
           </div>
@@ -325,7 +333,7 @@ export default function Home() {
             <strong style={{ color: "#ff6b72" }}>
               Regra de ouro: nenhuma escala de verba antes da semana 2.
             </strong>{" "}
-            Escalar com pixel quebrado e página lenta é comprar mais vazamento.
+            Escalar com pixel incompleto e página lenta é comprar mais vazamento.
           </SectionHead>
 
           <div className="grid-2">
@@ -544,11 +552,8 @@ export default function Home() {
 
       <footer>
         <div className="container foot-inner">
-          <div>
-            <span style={{ fontFamily: "var(--font-bebas)", fontSize: 16, color: "#fff" }}>
-              <span style={{ background: "var(--primary)", padding: "1px 7px", borderRadius: 4, marginRight: 6 }}>V4</span>
-              COMPANY
-            </span>{" "}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Image src="/logo-completa.webp" alt="V4 Company" width={90} height={26} />
             · Diagnóstico Carlos Kiister Store
           </div>
           <div>
